@@ -41,6 +41,12 @@ For example
 
     /grumpyd grumpy.example.org foo bar
 
+IMPORTANT: you will probably fail here, because your grumpyd doesn't have certificate and thus will not open SSL listener. In that case you can try
+
+    /unsecuregrumpyd <fqdn> user pw
+
+Replace <fqdn> with your IP or host, it can even be localhost if you are running it on your own PC.
+
 In case this is a new installation it will create user foo bar and login, if not, it will just try to login with this user.
 
 Now that you connected to grumpyd you will be able to use it as if you were using your local IRC client. When you exit grumpy, your IRC sessions will still run using grumpyd and you will be able to reconnect there using the same command.
