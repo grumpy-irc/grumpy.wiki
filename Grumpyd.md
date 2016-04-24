@@ -1,0 +1,46 @@
+There is an external advanced "bouncer" for grumpy called grumpyd.
+
+This thing is basically a headless IRC client that can be running on your servers and allows you to stay on the network even when you are actually offline. Thanks to this you don't miss important conversations, you get the full history for all channels and connection to large networks take much less time.
+
+Grumpyd needs to be installed on your servers and you then connect to it using grumpy irc client. The communication between the two is done using GP protocol, which is a protocol specially crafted for this purpose. In case you ever wanted to make your own client for grumpyd (such as Android client) you can use libgp for that purpose.
+
+# How to install grumpyd on my linux server (no windows guide so far)
+
+It's recommended to create a service user called grumpyd and do all this under this user:
+
+First you need to clone the full source code of grumpy:
+
+    git clone https://github.com/grumpy-irc/grumpy
+    git submodule init
+    git submodule update
+
+Now enter it and build grumpy and grumpyd WITH sqlite support:
+
+    cd src/sqlite
+    unzip *zip
+    mv sqlite*/* .
+    cd -
+    ./configure
+    cd release
+    make
+
+If everything works you should be able to go to bin folder which contains binary called grumpyd, run this binary with following parameters (daemonize)
+    ./grumpyd -d
+
+That's all folks! (the logs will be in your system log, probably /var/log/messages)
+
+# How to use it
+
+Once you installed grumpyd, it will not have any users in its DB and it will tell this information to every grumpy client that connects to it. That means every such a client will be allowed to create a superuser with chosen name and password. This actually simplifies the installation a lot.
+
+You simply connect to your grumpyd using grumpy irc client, just type:
+
+    /grumpyd <fqdn> user passwd
+
+For example
+
+    /grumpyd grumpy.example.org foo bar
+
+In case this is a new installation it will create user foo bar and login, if not, it will just try to login with this user.
+
+Now that you connected to grumpyd you will be able to use it as if you were using your local IRC client. When you exit grumpy, your IRC sessions will still run using grumpyd and you will be able to reconnect there using the same command.
