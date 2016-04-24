@@ -45,7 +45,7 @@ IMPORTANT: you will probably fail here, because your grumpyd doesn't have certif
 
     /unsecuregrumpyd <fqdn> user pw
 
-Replace <fqdn> with your IP or host, it can even be localhost if you are running it on your own PC.
+Replace `fqdn` with your IP or host, it can even be localhost if you are running it on your own PC.
 
 In case this is a new installation it will create user foo bar and login, if not, it will just try to login with this user.
 
