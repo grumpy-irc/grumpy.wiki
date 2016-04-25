@@ -50,3 +50,12 @@ Replace `fqdn` with your IP or host, it can even be localhost if you are running
 In case this is a new installation it will create user foo bar and login, if not, it will just try to login with this user.
 
 Now that you connected to grumpyd you will be able to use it as if you were using your local IRC client. When you exit grumpy, your IRC sessions will still run using grumpyd and you will be able to reconnect there using the same command.
+
+# Ports (TCP)
+
+Following are defaults:
+
+* 6208 - SSL
+* 6200 - Plain
+
+Grumpyd will only listen on SSL port if you have certificate in etc/ (not /etc but release/bin/etc in folder where you built grumpyd)
