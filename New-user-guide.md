@@ -8,12 +8,12 @@ Grumpy doesn't have much of a user interface so far (no fancy buttons or dialogs
 
 Commands are entered in the text box area and by default are prefixed with slash. Some non-standard commands that are grumpy specific are prefixed with "grumpy." for example /grumpy.link
 
-There is an autocompletion for every known command (you can use tab to autocomplete it), when you do /<tab> it will display all commands known by grumpy.
+There is an autocompletion for every known command (you can use tab to autocomplete it), when you do `/<tab>` it will display all commands known by grumpy.
 
 Some basic commands you probably will need to use often:
 
 ## /server
 
-Synopsys: /server [ircs://]<url>[:port]
+Synopsys: `/server [ircs://]<url>[:port]`
 
 Will open a new connection to IRC server. If prefixed with `ircs://` the connection will use SSL, if suffixed with `:port` the default port will be changed.
