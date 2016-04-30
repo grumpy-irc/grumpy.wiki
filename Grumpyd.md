@@ -2,7 +2,7 @@ There is an external advanced "bouncer" for grumpy called grumpyd.
 
 This thing is basically a headless IRC client that can be running on your servers and allows you to stay on the network even when you are actually offline. Thanks to this you don't miss important conversations, you get the full history for all channels and connection to large networks take much less time.
 
-Grumpyd needs to be installed on your servers and you then connect to it using grumpy irc client. The communication between the two is done using GP protocol, which is a protocol specially crafted for this purpose. In case you ever wanted to make your own client for grumpyd (such as Android client) you can use libgp for that purpose.
+Grumpyd needs to be installed on your server and you then connect to it using grumpy irc client. The communication between the two is done using GP protocol, which is a protocol specially crafted for this purpose. In case you ever wanted to make your own client for grumpyd (such as Android client) you can use libgp for that purpose.
 
 # How to install grumpyd on my linux server (no windows guide so far)
 
@@ -11,21 +11,35 @@ It's recommended to create a service user called grumpyd and do all this under t
 First you need to clone the full source code of grumpy:
 
     git clone https://github.com/grumpy-irc/grumpy
+    cd grumpy
     git submodule init
     git submodule update
 
 Now enter it and build grumpy and grumpyd WITH sqlite support:
 
-    cd src/sqlite
-    unzip *zip
-    mv sqlite*/* .
-    cd -
     ./configure
     cd release
     make
 
+Now it's recommended to create SSL certificate otherwise SSL will not work:
+
+    mkdir etc
+    cd etc
+    openssl genrsa -des3 -out server.key 1024
+    openssl req -new -key server.key -out server.csr
+    cp server.key server.key.org
+    openssl rsa -in server.key.org -out server.key
+    openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
+    cd ..
+
 If everything works you should be able to go to bin folder which contains binary called grumpyd, run this binary with following parameters (daemonize)
     ./grumpyd -d
+
+Alternatively if you want to debug problems, you can start it like this:
+
+    ./grumpyd -s
+
+That will not daemonize it and will write output to your terminal so you would see all errors.
 
 That's all folks! (the logs will be in your system log, probably /var/log/messages)
 
@@ -41,7 +55,7 @@ For example
 
     /grumpyd grumpy.example.org foo bar
 
-IMPORTANT: you will probably fail here, because your grumpyd doesn't have certificate and thus will not open SSL listener. In that case you can try
+IMPORTANT: if you fail here, because your grumpyd doesn't have certificate and thus will not open SSL listener, you can try
 
     /unsecuregrumpyd <fqdn> user pw
 
