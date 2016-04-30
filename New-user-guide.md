@@ -12,8 +12,26 @@ There is an autocompletion for every known command (you can use tab to autocompl
 
 Some basic commands you probably will need to use often:
 
-## /server
+### /server
 
 Synopsys: `/server [ircs://]<url>[:port]`
 
+Example: `/server ircs://chat.freenode.net:6697`
+
 Will open a new connection to IRC server. If prefixed with `ircs://` the connection will use SSL, if suffixed with `:port` the default port will be changed.
+
+### /join
+
+Synopsys: `/join <channel name>[,other name] [key]`
+
+Example: `/join #grumpy`
+
+Will join all specified channels (separated by comma).
+
+### /grumpyd
+
+Synopsys: `/grumpyd <server> <user> <password>`
+
+### /nick
+
+Changes your nick
