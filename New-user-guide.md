@@ -2,6 +2,10 @@
 
 Grumpy is an IRC client for advanced users and it's expected that you know what IRC is and how to use it. If you don't, you should first learn about it.
 
+# Grumpyd
+
+One of most powerful and main advantages of GrumpyChat over other IRC clients, is its distributed core (also known as Grumpyd). It's a headless full featured IRC client, that is supposed to run on a server (but can run on your PC as well). You can connect to it and control it using GrumpyChat. Thanks to grumpyd (which acts as very advanced bouncer) you will stay connected to all networks and keep monitoring all chats even when you are offline. You can of course use GrumpyChat without grumpyd, as a simple standalone IRC client, but lot of its strongest features it has wouldn't be available to you in such a case.
+
 # Commands
 
 Grumpy doesn't have much of a user interface so far (no fancy buttons or dialogs), it's more or less all about commands. Everything you need to do in grumpy can be done using commands. Some things can be also done using GUI (dialogs), but they always can be done using commands.
