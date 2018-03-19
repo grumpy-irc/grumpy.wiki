@@ -1,0 +1,22 @@
+# How I install this IRC client?
+## Linux & Mac
+* Download and install Qt https://qt.io
+* Install CMake https://cmake.org/
+* Install git
+```
+git clone --recursive https://github.com/grumpy-irc/grumpy
+cd grumpy
+./configure
+cd release
+make
+cd bin
+./grumpy
+```
+Note: sudo make install will probably not work yet.
+## Windows
+* Download installer here: https://github.com/grumpy-irc/grumpy/releases
+
+# This client is very similar to Quassel in its design. Is it based on top of it? Why not just contribute to Quassel instead of creating this?
+This client was inspired by Quassel in some ways, but other than similar distributed core design and being written in C++/Qt, it doesn't share pretty much anything else. Quassel has completely different concept, it's a GUI driven newbie-friendly client designed for easy chatting, with extremely limited capability of doing anything more advanced, extending, or scripting it. Even most commands often found in other clients simply don't exist in Quassel.
+
+Modifying of Quassel so that it's capable to do same things that GrumpyChat can do would probably take more time than writing a new client from scratch and none of these changes would be merged to Quassel's code-base because it probably goes against its philosophy of simple GUI driven IRC client.
