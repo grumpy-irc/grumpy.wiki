@@ -2,6 +2,7 @@ General info
 ==============
 
 * [[New user guide]]
+* [[FAQ]] - Have questions? Maybe we have answers!
 * [[Extending grumpy]] - How to extend grumpy
 * [[Grumpyd]] - Bouncer for grumpy
 
