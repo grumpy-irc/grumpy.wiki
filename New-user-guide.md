@@ -36,6 +36,14 @@ Will join all specified channels (separated by comma).
 
 Synopsys: `/grumpyd <server> <user> <password>`
 
+Will connect you to grumpyd
+
 ### /nick
 
-Changes your nick
+Changes your nick, works even when you are offline (in that case it will change your default nick), so you can use this command before you connect to some network in case you want to change which nick you would have after connect.
+
+### /echo
+
+Synopsys: `/echo some text`
+
+Prints the text into the scrollback
