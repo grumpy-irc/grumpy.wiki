@@ -21,4 +21,4 @@ This client was inspired by Quassel in some ways, but other than similar distrib
 
 Modifying of Quassel so that it's capable to do same things that GrumpyChat can do would probably take more time than writing a new client from scratch and none of these changes would be merged to Quassel's code-base because it probably goes against its philosophy of simple GUI driven IRC client.
 
-GrumpyChat was written by scratch and doesn't reuse any code of Quassel. It's not compatible with Quassel core in any way.
+GrumpyChat was written from scratch and doesn't reuse any code of Quassel. It's not compatible with Quassel core in any way.
