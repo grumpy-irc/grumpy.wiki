@@ -33,6 +33,7 @@ Now it's recommended to create SSL certificate otherwise SSL will not work:
     openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
 
 Now run create a folder for sqlite database and configuration file
+
     sudo useradd -r grumpy
     sudo mkdir /var/lib/grumpy
     sudo chown grumpy /var/lib/grumpy
@@ -42,6 +43,7 @@ Now run create a folder for sqlite database and configuration file
     echo "datafile=/var/lib/grumpy/" >> /etc/grumpy/grumpy.ini
 
 Now run grumpyd with parameter to write output to terminal (-s) to check if it starts without any issues
+
     grumpyd -s -c /etc/grumpy/grumpy.ini
 
 
