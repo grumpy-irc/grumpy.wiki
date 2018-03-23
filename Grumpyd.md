@@ -20,26 +20,33 @@ Now enter it and build grumpy and grumpyd WITH sqlite support:
     ./configure
     cd release
     make
+    sudo make install
 
 Now it's recommended to create SSL certificate otherwise SSL will not work:
 
-    mkdir etc
-    cd etc
+    mkdir /etc/grumpy
+    cd /etc/grumpy
     openssl genrsa -des3 -out server.key 1024
     openssl req -new -key server.key -out server.csr
     cp server.key server.key.org
     openssl rsa -in server.key.org -out server.key
     openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
-    cd ..
 
-If everything works you should be able to go to bin folder which contains binary called grumpyd, run this binary with following parameters (daemonize)
-    ./grumpyd -d
+Now run create a folder for sqlite database and configuration file
+    sudo useradd -r grumpy
+    sudo mkdir /var/lib/grumpy
+    sudo chown grumpy /var/lib/grumpy
+    echo "[General]" > /etc/grumpy/grumpy.ini
+    echo "storage=DatabaseLite" >> /etc/grumpy/grumpy.ini
+    echo "certfile=/etc/grumpy/" >> /etc/grumpy/grumpy.ini
+    echo "datafile=/var/lib/grumpy/" >> /etc/grumpy/grumpy.ini
 
-Alternatively if you want to debug problems, you can start it like this:
+Now run grumpyd with parameter to write output to terminal (-s) to check if it starts without any issues
+    grumpyd -s -c /etc/grumpy/grumpy.ini
 
-    ./grumpyd -s
 
-That will not daemonize it and will write output to your terminal so you would see all errors.
+If everything works run this binary with following parameters (daemonize)
+    ./grumpyd -d -c /etc/grumpy/grumpy.ini
 
 That's all folks! (the logs will be in your system log, probably /var/log/messages)
 
