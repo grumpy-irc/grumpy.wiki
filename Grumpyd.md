@@ -2,7 +2,7 @@ There is an external advanced "bouncer" for grumpy called grumpyd.
 
 This thing is basically a headless IRC client that can be running on your servers and allows you to stay on the network even when you are actually offline. Thanks to this you don't miss important conversations, you get the full history for all channels and connection to large networks take much less time.
 
-Grumpyd needs to be installed on your server and you then connect to it using grumpy irc client. The communication between the two is done using GP protocol, which is a protocol specially crafted for this purpose. In case you ever wanted to make your own client for grumpyd (such as Android client) you can use libgp for that purpose.
+Grumpyd needs to be installed on your server and you then connect to it using grumpy irc client. The communication between the two is done using GrumpyProtocol (GP), which is a protocol specially crafted for this purpose. The code for GP is in libgp subproject. In case you ever wanted to make your own client for grumpyd (such as Android client) you can use libgp for that purpose.
 
 # How to install grumpyd on my linux server (no windows guide so far)
 
