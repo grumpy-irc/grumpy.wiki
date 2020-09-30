@@ -34,9 +34,11 @@ Now it's recommended to create SSL certificate otherwise SSL will not work:
 
 Now run create a folder for sqlite database and configuration file
 
-    sudo useradd -r grumpy
-    sudo mkdir /var/lib/grumpy
-    sudo chown grumpy /var/lib/grumpy
+    sudo su -
+    useradd -r grumpy
+    mkdir /var/lib/grumpy
+    chown grumpy /var/lib/grumpy
+    mkdir /etc/grumpy
     echo "[General]" > /etc/grumpy/grumpy.ini
     echo "storage=DatabaseLite" >> /etc/grumpy/grumpy.ini
     echo "certfile=/etc/grumpy/" >> /etc/grumpy/grumpy.ini
