@@ -82,3 +82,27 @@ Following are defaults:
 * 6200 - Plain
 
 Grumpyd will only listen on SSL port if you have certificate in etc/ (not /etc but release/bin/etc in folder where you built grumpyd)
+
+# Database backends
+By default, grumpyd is using SQLite, which is rather easy to setup, but offers only mediocre performance as SQLite doesn't support multithreading well.
+
+If you are extensive IRC user or share grumpyd with multiple users, it's recommended to change database backend to PostgreSQL in order to get best performance.
+
+To change the database backend or location of datafile, open grumpy.ini
+
+For postgreSQL
+```
+[General]
+storage=DatabasePostgre
+psql_name=database_name
+psql_host=fqdn
+psql_pass=password
+psql_user=username
+psql_port=5432
+```
+
+For SQLite
+```
+storage=DatabaseLite
+datafile=/var/lib/grumpy/
+```
