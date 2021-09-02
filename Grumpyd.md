@@ -22,6 +22,8 @@ Now enter it and build grumpy and grumpyd WITH sqlite support:
     make
     sudo make install
 
+## Standard manual install (skip to docker install if you want to use docker)
+
 Now it's recommended to create SSL certificate otherwise SSL will not work:
 
     mkdir /etc/grumpy
@@ -53,6 +55,17 @@ If everything works run this binary with following parameters (daemonize)
     ./grumpyd -d -c /etc/grumpy/grumpy.ini
 
 That's all folks! (the logs will be in your system log, probably /var/log/messages)
+
+## Docker install
+
+Go to tools/docker and run build script:
+
+    cd tools/docker
+    ./build.sh
+
+Then run the container:
+
+    docker run -p 6200:6200 grumpy/grumpyd
 
 # How to use it
 
